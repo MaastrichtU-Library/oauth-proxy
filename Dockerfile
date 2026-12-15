@@ -4,4 +4,4 @@ FROM quay.io/openshift/origin-oauth-proxy:4.21
 
 # DSRI login and error pages.
 # Used in the templates with: --custom-templates-dir=/pages
-COPY pages/ /pages/
+COPY --chmod=644 pages/ /pages/
