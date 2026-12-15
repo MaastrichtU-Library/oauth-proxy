@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log in - DSRI</title>
+  <style>
+    body { font-family: Helvetica, Arial, sans-serif; background: #f2f2f2; color: #363636; margin: 0; }
+    .card { background: #fff; max-width: 520px; margin: 120px auto; padding: 40px; border-radius: 6px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.12); text-align: center; }
+    h1 { font-size: 22px; margin-top: 0; }
+    p { font-size: 15px; line-height: 1.5; }
+    button { background: #0088ce; color: #fff; border: 0; border-radius: 4px; padding: 10px 24px;
+             font-size: 15px; cursor: pointer; }
+    button:hover { background: #00659c; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>DSRI workspace</h1>
+    <p>Log in with your UM account.</p>
+    <form method="GET" action="{{.ProxyPrefix}}/start">
+      <input type="hidden" name="rd" value="{{.Redirect}}">
+      <button type="submit">Log in</button>
+    </form>
+  </div>
+  <script>
+    // Keep the part of the URL after "#" when redirecting after login
+    if (window.location.hash) {
+      var inputs = document.getElementsByName('rd');
+      for (var i = 0; i < inputs.length; i++) { inputs[i].value += window.location.hash; }
+    }
+  </script>
+</body>
+</html>
