@@ -16,26 +16,18 @@
 </head>
 <body>
   <div class="card">
-  {{if eq .Message "Invalid Account"}}
-    <!-- Logged in fine, but not a member of the project -->
-    <h1>You don't have access to this workspace</h1>
-    <p>Your account is not a member of the project that this workspace belongs to.</p>
-    <p>If you need access, ask the owner of the project to add you.
-       If you think this is a mistake, contact us via TOPdesk or
-       <a href="mailto:rcs-ub@maastrichtuniversity.nl">rcs-ub@maastrichtuniversity.nl</a>.</p>
-    <p><a href="https://maastrichtu-ids.github.io/dsri-documentation/help">DSRI help</a></p>
+    {{if eq .Message "Invalid Account"}}
+    <h1>No access</h1>
+    <p>You're not a member of the DSRI project this application belongs to.
+       Ask the project owner to add you.</p>
   {{else if eq .Message "access_denied"}}
-    <!-- The user clicked "Deny" on the OpenShift "Authorize Access" page -->
-    <h1>Access was not authorized</h1>
-    <p>You clicked "Deny" on the "Authorize Access" page. The workspace needs these
-       permissions to check who you are and whether you have access to the project.</p>
+    <h1>Access not authorized</h1>
+    <p>You clicked "Deny" on the "Authorize Access" page.</p>
     <p><a href="{{.ProxyPrefix}}/sign_in">Try again</a></p>
   {{else}}
-    <!-- Any other error (expired login link, internal error, ...) -->
-    <h1>Something went wrong while logging you in</h1>
-    <p>Please try again. If it keeps happening, contact us via TOPdesk or
-       <a href="mailto:rcs-ub@maastrichtuniversity.nl">rcs-ub@maastrichtuniversity.nl</a>
-       and mention the error below.</p>
+    <h1>Login failed</h1>
+    <p>Please try again. If it keeps happening, contact
+       <a href="mailto:rcs-ub@maastrichtuniversity.nl">rcs-ub@maastrichtuniversity.nl</a>.</p>
     <p><a href="{{.ProxyPrefix}}/sign_in">Try again</a></p>
     <p class="details">{{.Title}}: {{.Message}}</p>
   {{end}}
